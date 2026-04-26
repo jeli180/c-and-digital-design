@@ -1,0 +1,38 @@
+vertices are board positions with the coord of both poles
+
+use input file to construct array of vertices (V), adjacency list
+- each entry of the array is a pointer to the vertice struct
+- struct contains:
+  - status(unvisited, visited, cleared from minheap)
+  - predecessor pointer
+  - both pole coords
+  - cost to get there 
+  - whether it is a preplaced board 
+  - adjacency list array
+
+adjacency list
+  - adjacency lists are array of edge structs containing:
+    - pointer to the adjacent vertice
+    - cost associated (take preplaced boards into consideration, can look
+      at other entries of the list to find relevant preboards)
+
+Create min heap (array of pointers to V)
+- set all V.cost to infinite then all right shore piv to zero
+- set all V.status to unvisited
+- set all V.pred to NULL
+- put the boards going to right shore at start of min heap
+
+Do djikstras
+
+Output file 1:
+find the min cost of the left shore vertices then follow the predecessor path back,
+printing the pivot then source of each vertice to represent "starting" from the left shore
+
+Output file 2:
+print the costs of the left shore vertices (original V array should is unchanged)
+
+adjacency list strategy
+iterate through vertice list, loop variable is index of v
+case (vertice.type)
+  start: 
+    if top (r = 0)
